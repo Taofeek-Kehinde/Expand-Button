@@ -1,0 +1,223 @@
+.expand-button-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  padding: 20px;
+}
+
+.expand-button-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+/* Main Button Styles */
+.main-button {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 
+    0 10px 20px rgba(0, 0, 0, 0.2),
+    0 6px 6px rgba(0, 0, 0, 0.2);
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-button:hover {
+  transform: scale(1.1) rotate(90deg);
+  box-shadow: 
+    0 15px 30px rgba(0, 0, 0, 0.3),
+    0 10px 10px rgba(0, 0, 0, 0.2);
+}
+
+.main-button.expanded {
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.main-button.expanded:hover {
+  transform: rotate(135deg) scale(1.1);
+}
+
+.main-button:active {
+  transform: scale(0.95);
+}
+
+/* Action Buttons Styles */
+.action-button {
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: none;
+  background: var(--button-color, #4ECDC4);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0) rotate(-180deg);
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  z-index: 9;
+}
+
+.action-button.visible {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.action-button:hover {
+  transform: scale(1.2) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  z-index: 11;
+}
+
+.action-button:active {
+  transform: scale(0.9) !important;
+}
+
+/* Button Labels */
+.button-label {
+  position: absolute;
+  top: -40px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.action-button:hover .button-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tooltip for main button */
+.button-tooltip {
+  position: absolute;
+  top: -45px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.main-button:hover .button-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .expand-button-wrapper.expanded .action-button {
+    position: absolute;
+    transform: scale(0.9) !important;
+  }
+  
+  .expand-button-wrapper.expanded {
+    transform: scale(0.9);
+  }
+  
+  .main-button {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+  }
+  
+  .action-button {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .expand-button-container {
+    min-height: 300px;
+  }
+  
+  .main-button {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+  }
+  
+  .action-button {
+    width: 45px;
+    height: 45px;
+    font-size: 16px;
+  }
+  
+  .button-label {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+}
+
+/* Expanded state positioning */
+.expand-button-wrapper.expanded .action-button:nth-child(1) {
+  transform: translate(0, -90px) scale(var(--button-scale, 1));
+}
+
+.expand-button-wrapper.expanded .action-button:nth-child(2) {
+  transform: translate(65px, -65px) scale(var(--button-scale, 1));
+}
+
+.expand-button-wrapper.expanded .action-button:nth-child(3) {
+  transform: translate(90px, 0) scale(var(--button-scale, 1));
+}
+
+.expand-button-wrapper.expanded .action-button:nth-child(4) {
+  transform: translate(65px, 65px) scale(var(--button-scale, 1));
+}
+
+.expand-button-wrapper.expanded .action-button:nth-child(5) {
+  transform: translate(0, 90px) scale(var(--button-scale, 1));
+}
+
+/* Animation delay for each button */
+.expand-button-wrapper.expanded .action-button.visible:nth-child(1) {
+  transition-delay: 0.1s;
+}
+
+.expand-button-wrapper.expanded .action-button.visible:nth-child(2) {
+  transition-delay: 0.2s;
+}
+
+.expand-button-wrapper.expanded .action-button.visible:nth-child(3) {
+  transition-delay: 0.3s;
+}
+
+.expand-button-wrapper.expanded .action-button.visible:nth-child(4) {
+  transition-delay: 0.4s;
+}
+
+.expand-button-wrapper.expanded .action-button.visible:nth-child(5) {
+  transition-delay: 0.5s;
+}
